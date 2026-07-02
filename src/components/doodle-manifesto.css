@@ -1,0 +1,270 @@
+/* Doodle Manifesto Styles - Theme Matched */
+
+.doodlepro {
+  --paper: oklch(0.97 0.01 90); /* Tinted white */
+  --ink: oklch(0.16 0.04 285);  /* Deep black */
+  --accent: oklch(0.85 0.16 82); /* Royal Gold */
+  --blue: oklch(0.72 0.24 12);  /* Candy Pink */
+  --pink: oklch(0.80 0.18 165); /* Mint Green */
+  --muted: oklch(0.78 0.03 280);
+  --shadow: rgba(0, 0, 0, 0.4);
+
+  width: 100%;
+  max-width: 600px;
+  font-family: inherit;
+}
+
+.doodlepro__stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 15% 20%, oklch(0.85 0.16 82 / 10%), transparent 24%),
+              radial-gradient(circle at 85% 76%, oklch(0.72 0.24 12 / 10%), transparent 24%),
+              oklch(0.18 0.04 280);
+  border-radius: 26px;
+  border: 1px solid oklch(0.85 0.16 82 / 20%);
+}
+
+.doodlepro__checkbox {
+  display: none;
+}
+
+.doodlepro__toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(1deg);
+  transition: all 0.2s ease;
+}
+
+.doodlepro__toggle:hover {
+  transform: translate(-1px, -1px) rotate(-1deg);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.doodlepro__toggle-icon {
+  position: relative;
+  width: 20px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.doodlepro__toggle-icon::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.doodlepro__poster {
+  position: relative;
+  width: 280px;
+  height: 340px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--paper), color-mix(in oklch, var(--paper), black 5%));
+  border: 1.5px solid var(--ink);
+  border-radius: 12px 16px 11px 18px;
+  box-shadow: 12px 12px 30px oklch(0 0 0 / 40%);
+  transform: rotate(-1.2deg);
+  transition: all 0.5s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+.doodlepro__poster:hover {
+  transform: rotate(1deg) translate(-4px, -4px);
+  box-shadow: 15px 15px 0 var(--shadow);
+}
+
+.doodlepro__poster::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 9px 14px 8px 12px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.doodlepro__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: linear-gradient(to right, var(--ink) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--ink) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.doodlepro__label {
+  position: absolute;
+  top: 35px;
+  left: 25px;
+  z-index: 8;
+  display: inline-flex;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 900;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.doodlepro__title {
+  position: absolute;
+  top: 85px;
+  left: 25px;
+  right: 15px;
+  z-index: 8;
+  color: var(--ink);
+  font-family: Impact, sans-serif;
+  font-size: 52px;
+  line-height: 0.85;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  transition: all 0.5s ease;
+}
+
+.doodlepro__title span { display: block; }
+.doodlepro__title span:nth-child(2) {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.doodlepro__title span:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 8px;
+  width: 180px;
+  height: 12px;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: rotate(-2deg);
+  opacity: 0.7;
+}
+
+.doodlepro__ribbon {
+  position: absolute;
+  left: -50px;
+  top: 200px;
+  z-index: 12;
+  width: 400px;
+  padding: 8px 0;
+  background: var(--accent);
+  color: var(--paper);
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  transform: rotate(-10deg);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+}
+
+.doodlepro__ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: doodleproMarquee 10s linear infinite;
+}
+
+.doodlepro__footer {
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 25px;
+  z-index: 8;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 3px solid var(--ink);
+}
+
+.doodlepro__barcode {
+  width: 60px;
+  height: 30px;
+  background: repeating-linear-gradient(to right, var(--ink) 0 2px, transparent 2px 5px);
+  border-bottom: 4px solid var(--ink);
+}
+
+/* Checkbox interactivity */
+.doodlepro__checkbox:checked ~ .doodlepro__stage {
+  --paper: oklch(0.16 0.04 285);
+  --ink: oklch(0.85 0.16 82);
+  --shadow: rgba(0, 0, 0, 0.8);
+}
+
+.doodlepro__checkbox:checked ~ .doodlepro__stage .doodlepro__toggle-icon::before {
+  transform: translateX(10px);
+}
+
+@keyframes doodleproMarquee {
+  to { transform: translateX(-33.33%); }
+}
+
+@keyframes doodleproFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+.doodlepro__star {
+  position: absolute;
+  z-index: 7;
+  width: 25px;
+  height: 25px;
+  animation: doodleproFloat 4s ease-in-out infinite;
+}
+
+.doodlepro__star::before, .doodlepro__star::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  width: 3px;
+  height: 25px;
+  background: var(--ink);
+}
+
+.doodlepro__star::after { transform: rotate(90deg); }
+
+.doodlepro__star--one { top: 60px; right: 70px; transform: rotate(15deg); }
+
+.doodlepro__tape {
+  position: absolute;
+  z-index: 10;
+  width: 50px;
+  height: 20px;
+  background: oklch(0.85 0.16 82 / 60%);
+  border: 1.5px solid var(--ink);
+}
+
+.doodlepro__tape--left { top: 12px; left: -10px; transform: rotate(-20deg); }
+.doodlepro__tape--right { top: 12px; right: -10px; transform: rotate(20deg); background: oklch(0.72 0.24 12 / 60%); }

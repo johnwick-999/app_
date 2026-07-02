@@ -1,0 +1,135 @@
+/* Pacman Loader Styles - Theme Matched */
+
+.pacman-wrapper {
+  margin: 10px 0;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+#pacman-container {
+  width: 100%;
+  max-width: 300px;
+  position: relative;
+  height: 60px;
+}
+
+.pacman-circle {
+  position: absolute;
+  left: -50px;
+  top: 50%;
+  margin-top: -20px;
+  width: 0;
+  height: 0;
+  border: 20px solid oklch(0.85 0.16 82); /* Gold */
+  border-radius: 50%;
+  border-right-color: transparent;
+  animation: pacman-move 5s linear infinite;
+  z-index: 10;
+}
+
+.pacman-circle:before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 0;
+  height: 0;
+  border: 20px solid oklch(0.85 0.16 82);
+  border-radius: 50%;
+  border-right-color: transparent;
+  animation: pacman-chomp1 .25s ease-in-out infinite;
+}
+
+.pacman-circle:after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 0;
+  height: 0;
+  border: 20px solid oklch(0.85 0.16 82);
+  border-radius: 50%;
+  border-right-color: transparent;
+  animation: pacman-chomp2 .25s ease-in-out infinite;
+}
+
+.pacman-dots, .pacman-dots2 {
+  position: absolute;
+  top: 50%;
+  margin-top: -3px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.pacman-dot, .pacman-dot2 {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: oklch(0.72 0.24 12); /* Candy */
+}
+
+.pacman-dot {
+  animation: pacman-dot1 5s linear infinite;
+}
+
+.pacman-dot2 {
+  background: oklch(0.80 0.18 165); /* Mint */
+  opacity: 0;
+  animation: pacman-dot2 5s linear infinite;
+}
+
+/* Delays for dots */
+.pacman-dot:nth-child(1) { animation-delay: 0s; }
+.pacman-dot:nth-child(2) { animation-delay: 0.2s; }
+.pacman-dot:nth-child(3) { animation-delay: 0.4s; }
+.pacman-dot:nth-child(4) { animation-delay: 0.6s; }
+.pacman-dot:nth-child(5) { animation-delay: 0.8s; }
+.pacman-dot:nth-child(6) { animation-delay: 1.0s; }
+.pacman-dot:nth-child(7) { animation-delay: 1.2s; }
+.pacman-dot:nth-child(8) { animation-delay: 1.4s; }
+
+.pacman-dot2:nth-child(8) { animation-delay: 2.5s; }
+.pacman-dot2:nth-child(7) { animation-delay: 2.7s; }
+.pacman-dot2:nth-child(6) { animation-delay: 2.9s; }
+.pacman-dot2:nth-child(5) { animation-delay: 3.1s; }
+.pacman-dot2:nth-child(4) { animation-delay: 3.3s; }
+.pacman-dot2:nth-child(3) { animation-delay: 3.5s; }
+.pacman-dot2:nth-child(2) { animation-delay: 3.7s; }
+.pacman-dot2:nth-child(1) { animation-delay: 3.9s; }
+
+@keyframes pacman-chomp1 {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(45deg); }
+}
+
+@keyframes pacman-chomp2 {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-45deg); }
+}
+
+@keyframes pacman-move {
+  0%, 100% { left: -40px; }
+  0%, 48% { transform: rotateY(0deg); }
+  50%, 100% { transform: rotateY(180deg); }
+  50% { left: 100%; }
+}
+
+@keyframes pacman-dot1 {
+  0%, 4% { opacity: 1; }
+  5%, 94% { opacity: 0; }
+  95%, 100% { opacity: 1; }
+}
+
+@keyframes pacman-dot2 {
+  0%, 4% { opacity: 1; }
+  5%, 94% { opacity: 0; }
+  95%, 100% { opacity: 1; }
+}

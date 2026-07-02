@@ -1,0 +1,46 @@
+/* Square Loader Styles */
+.square-loader {
+  width: 24px; /* Reduced from 48px to fit the button */
+  height: 24px;
+  background: oklch(0.85 0.16 82);
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  animation: rotationBack 1s ease-in-out infinite reverse;
+}
+
+.square-loader::before {
+  content: '';
+  box-sizing: border-box;
+  left: 0;
+  top: 0;
+  transform: rotate(45deg);
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #ffffff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+.square-loader::after {
+  content: '';
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgb(0, 0, 0);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes rotationBack {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}

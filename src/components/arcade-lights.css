@@ -1,0 +1,79 @@
+/* Arcade Lights Styles - Theme Matched */
+
+.arcade-lights-stage {
+  width: 100%;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.arcade-lights-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wire-wrap {
+  transform-origin: 50% 0;
+  animation: sway 6.8s ease-in-out infinite;
+}
+
+.socket {
+  fill: #1a1a1a;
+  stroke: #0d0d0d;
+  stroke-width: 1;
+}
+
+.bulb {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+}
+
+@keyframes bulb-blink {
+  0%, 100% { filter: none; opacity: 0.8; }
+  6%, 80% { 
+    fill: var(--on); 
+    filter: drop-shadow(0 0 12px var(--on));
+    opacity: 1;
+  }
+  35%, 60% { 
+    fill: var(--off); 
+    filter: none;
+    opacity: 0.6;
+  }
+}
+
+.bulb .glass {
+  transition: fill 0.12s linear;
+  animation: bulb-blink var(--dur, 2.6s) var(--delay, 0s) infinite ease-in-out;
+}
+
+.glow {
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  transition: opacity 0.12s linear;
+  pointer-events: none;
+}
+
+.hanger {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hanger-sway 7.2s ease-in-out infinite;
+}
+
+@keyframes hanger-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-0.5deg); }
+  75% { transform: rotate(0.5deg); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0.2deg); }
+  50% { transform: rotate(-0.2deg); }
+}
+
+.back-spot {
+  opacity: 0.1;
+  mix-blend-mode: screen;
+  filter: blur(25px);
+}
